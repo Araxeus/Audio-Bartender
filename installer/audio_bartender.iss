@@ -310,7 +310,10 @@ begin
     RegDeleteValue(HKCU, RunKey, RunValue);
     RegDeleteValue(HKCU, ApprovedKey, RunValue);
     RegDeleteKeyIncludingSubkeys(HKCU, 'Software\AudioBartender');
-    if SuppressibleMsgBox('Also remove your {#AppName} settings?', mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES then
+
+    // Silent uninstalls keep settings.
+
+    if not UninstallSilent and (SuppressibleMsgBox('Also remove your {#AppName} settings?', mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES) then
       DelTree(ExpandConstant('{userappdata}\AudioBartender'), True, True, True);
   end;
 end;
